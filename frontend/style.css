@@ -1,0 +1,393 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+
+  background: #f4f4f5;
+
+  color: #18181b;
+
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   AUTH SECTION
+========================= */
+
+.auth-section {
+  min-height: 100vh;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding: 20px;
+}
+
+.auth-card {
+  width: 100%;
+
+  max-width: 420px;
+
+  background: white;
+
+  padding: 40px;
+
+  border-radius: 12px;
+
+  border: 1px solid #e4e4e7;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.auth-card h1 {
+  text-align: center;
+
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+
+  color: #71717a;
+
+  margin-bottom: 30px;
+}
+
+.auth-card h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+input,
+textarea {
+  width: 100%;
+
+  padding: 12px 14px;
+
+  border: 1px solid #d4d4d8;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  background: white;
+}
+
+input:focus,
+textarea:focus {
+  border-color: #18181b;
+}
+
+textarea {
+  resize: vertical;
+}
+
+form button {
+  border: none;
+
+  padding: 12px;
+
+  border-radius: 7px;
+
+  background: #18181b;
+
+  color: white;
+
+  font-weight: 600;
+}
+
+form button:hover {
+  background: #27272a;
+}
+
+/* =========================
+   LOGIN / SIGNUP SWITCH
+========================= */
+
+.switch-text {
+  text-align: center;
+
+  margin-top: 20px;
+
+  color: #71717a;
+}
+
+.link-button {
+  border: none;
+
+  background: transparent;
+
+  color: #18181b;
+
+  font-weight: 600;
+
+  text-decoration: underline;
+
+  cursor: pointer;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+
+.message {
+  margin-top: 15px;
+
+  text-align: center;
+
+  font-size: 14px;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  background: white;
+
+  border-bottom: 1px solid #e4e4e7;
+
+  padding: 20px 40px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.navbar h1 {
+  margin-bottom: 5px;
+}
+
+#welcomeMessage {
+  color: #71717a;
+}
+
+.logout-button {
+  padding: 10px 18px;
+
+  border: 1px solid #d4d4d8;
+
+  border-radius: 7px;
+
+  background: white;
+}
+
+.logout-button:hover {
+  background: #f4f4f5;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard {
+  max-width: 1100px;
+
+  margin: 40px auto;
+
+  padding: 0 20px;
+}
+
+/* =========================
+   CREATE NOTE
+========================= */
+
+.create-note-card {
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 10px;
+
+  border: 1px solid #e4e4e7;
+
+  margin-bottom: 40px;
+}
+
+.create-note-card h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================
+   NOTES HEADER
+========================= */
+
+.section-heading {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.secondary-button {
+  padding: 9px 15px;
+
+  background: white;
+
+  border: 1px solid #d4d4d8;
+
+  border-radius: 7px;
+}
+
+.secondary-button:hover {
+  background: #f4f4f5;
+}
+
+/* =========================
+   NOTES GRID
+========================= */
+
+.notes-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+}
+
+/* =========================
+   NOTE CARD
+========================= */
+
+.note {
+  background: white;
+
+  border: 1px solid #e4e4e7;
+
+  border-radius: 10px;
+
+  padding: 20px;
+
+  min-height: 200px;
+
+  display: flex;
+
+  flex-direction: column;
+}
+
+.note h3 {
+  margin-bottom: 12px;
+
+  word-break: break-word;
+}
+
+.note p {
+  color: #52525b;
+
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+
+  word-break: break-word;
+
+  flex: 1;
+}
+
+/* =========================
+   NOTE BUTTONS
+========================= */
+
+.note-buttons {
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.note-buttons button {
+  flex: 1;
+
+  padding: 9px;
+
+  border-radius: 6px;
+
+  border: 1px solid #d4d4d8;
+
+  background: white;
+}
+
+.note-buttons button:hover {
+  background: #f4f4f5;
+}
+
+.note-buttons .delete-button {
+  color: #dc2626;
+}
+
+.note-buttons .delete-button:hover {
+  background: #fef2f2;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+  .notes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navbar {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 550px) {
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 25px;
+  }
+
+  .navbar {
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+}

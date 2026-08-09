@@ -1,7 +1,13 @@
 const Note = require("../models/Note");
+const mongoose = require("mongoose");
 
-const createNote = async (req, res) => {
+const createNote = async (req, res, next) => {
   try {
+    if (!req.body.title || !req.body.content) {
+      return res.status(400).json({
+        message: "Title and content are required",
+      });
+    }
     const note = await Note.create({
       title: req.body.title,
       content: req.body.content,
@@ -12,14 +18,11 @@ const createNote = async (req, res) => {
       note,
     });
   } catch (err) {
-    console.log(err);
-    return res.status(500).json({
-      message: "Failed to create note",
-    });
+    next(err);
   }
 };
 
-const getNotes = async (req, res) => {
+const getNotes = async (req, res, next) => {
   try {
     const notes = await Note.find({
       user: req.user.id,
@@ -29,15 +32,17 @@ const getNotes = async (req, res) => {
       notes,
     });
   } catch (err) {
-    console.log(err);
-    return res.status(500).json({
-      message: "Failed to fetch notes",
-    });
+    next(err);
   }
 };
 
-const getNote = async (req, res) => {
+const getNote = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid note ID",
+      });
+    }
     const note = await Note.findOne({
       _id: req.params.id,
       user: req.user.id,
@@ -54,16 +59,23 @@ const getNote = async (req, res) => {
       note,
     });
   } catch (err) {
-    console.log(err);
-
-    return res.status(500).json({
-      message: "Failed to fetch note",
-    });
+    next(err);
   }
 };
 
-const updateNote = async (req, res) => {
+const updateNote = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid note ID",
+      });
+    }
+    if (!req.body.title || !req.body.content) {
+      return res.status(400).json({
+        message: "Title and content are required",
+      });
+    }
+
     const note = await Note.findOneAndUpdate(
       {
         _id: req.params.id,
@@ -85,14 +97,20 @@ const updateNote = async (req, res) => {
     }
     return res.status(200).json({
       message: "Note updated successfully",
+      note,
     });
   } catch (err) {
-    console.log(err);
+    next(err);
   }
 };
 
-const deleteNote = async (req, res) => {
+const deleteNote = async (req, res, next) => {
   try {
+    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+      return res.status(400).json({
+        message: "Invalid note ID",
+      });
+    }
     const note = await Note.findOneAndDelete({
       _id: req.params.id,
       user: req.user.id,
@@ -106,11 +124,8 @@ const deleteNote = async (req, res) => {
       message: "Note deleted successfully",
     });
   } catch (err) {
-    console.log(err);
-    return res.status(500).json({
-      message: "Failed to delete note",
-    });
+    next(err);
   }
 };
 
-module.exports = { createNote, getNotes, getNote, updateNote ,deleteNote};
+module.exports = { createNote, getNotes, getNote, updateNote, deleteNote };

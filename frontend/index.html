@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Notes App</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- =========================
+         AUTH SECTION
+    ========================== -->
+
+    <main id="authSection" class="auth-section">
+      <div class="auth-card">
+        <h1>Notes App</h1>
+        <p class="subtitle">Your personal notes manager</p>
+
+        <!-- LOGIN -->
+
+        <div id="loginContainer">
+          <h2>Login</h2>
+
+          <form id="loginForm">
+            <input
+              id="loginEmail"
+              type="email"
+              placeholder="Email"
+              required
+            />
+
+            <input
+              id="loginPassword"
+              type="password"
+              placeholder="Password"
+              required
+            />
+
+            <button type="submit">Login</button>
+          </form>
+
+          <p id="loginMessage" class="message"></p>
+
+          <p class="switch-text">
+            Don't have an account?
+
+            <button
+              type="button"
+              id="showSignupButton"
+              class="link-button"
+            >
+              Sign up
+            </button>
+          </p>
+        </div>
+
+        <!-- SIGNUP -->
+
+        <div id="signupContainer" class="hidden">
+          <h2>Create Account</h2>
+
+          <form id="signupForm">
+            <input
+              id="signupName"
+              type="text"
+              placeholder="Name"
+              required
+            />
+
+            <input
+              id="signupEmail"
+              type="email"
+              placeholder="Email"
+              required
+            />
+
+            <input
+              id="signupPassword"
+              type="password"
+              placeholder="Password"
+              required
+            />
+
+            <button type="submit">Create Account</button>
+          </form>
+
+          <p id="signupMessage" class="message"></p>
+
+          <p class="switch-text">
+            Already have an account?
+
+            <button
+              type="button"
+              id="showLoginButton"
+              class="link-button"
+            >
+              Login
+            </button>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- =========================
+         NOTES DASHBOARD
+    ========================== -->
+
+    <main id="notesSection" class="notes-section hidden">
+
+      <!-- NAVBAR -->
+
+      <header class="navbar">
+        <div>
+          <h1>My Notes</h1>
+
+          <p id="welcomeMessage"></p>
+        </div>
+
+        <button
+          type="button"
+          id="logoutButton"
+          class="logout-button"
+        >
+          Logout
+        </button>
+      </header>
+
+      <!-- DASHBOARD -->
+
+      <div class="dashboard">
+
+        <!-- CREATE NOTE -->
+
+        <section class="create-note-card">
+          <h2>Create a Note</h2>
+
+          <form id="createNoteForm">
+
+            <input
+              id="noteTitle"
+              type="text"
+              placeholder="Note title"
+              required
+            />
+
+            <textarea
+              id="noteContent"
+              placeholder="Write your note..."
+              rows="6"
+              required
+            ></textarea>
+
+            <button type="submit">
+              Create Note
+            </button>
+
+          </form>
+
+          <p id="noteMessage" class="message"></p>
+        </section>
+
+        <!-- NOTES LIST -->
+
+        <section class="notes-list-section">
+
+          <div class="section-heading">
+            <h2>Your Notes</h2>
+
+            <button
+              type="button"
+              id="refreshButton"
+              class="secondary-button"
+            >
+              Refresh
+            </button>
+          </div>
+
+          <div
+            id="notesContainer"
+            class="notes-grid"
+          ></div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
